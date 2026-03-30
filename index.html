@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free Reddit text-to-speech reader with Hebrew-friendly browser TTS, text cleaning, and modern controls." />
+  <title>ThreadVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+  <div class="background-grid"></div>
+
+  <main class="app-shell">
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Free • Browser-only • GitHub Pages ready</p>
+        <h1>Turn copied Reddit posts into spoken Hebrew.</h1>
+        <p class="hero-text">
+          Paste text, clean away Reddit clutter, choose a voice, and listen with a fast, polished reader that runs entirely in your browser.
+        </p>
+        <div class="hero-actions">
+          <button id="pasteSampleBtn" class="button primary">Load sample</button>
+          <button id="focusInputBtn" class="button secondary">Start with text</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="App highlights">
+        <div class="stat-card">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Free to run</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">APIs needed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">Hebrew</span>
+          <span class="stat-label">Voice-first flow</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace-grid">
+      <section class="panel section-card input-card">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">1. Paste source</p>
+            <h2>Raw text</h2>
+          </div>
+          <div class="inline-actions">
+            <button id="pasteBtn" class="button tertiary">Paste</button>
+            <button id="clearRawBtn" class="button tertiary danger">Clear</button>
+          </div>
+        </div>
+        <label class="field-label" for="titleInput">Optional title</label>
+        <input id="titleInput" class="text-input" type="text" placeholder="Example: AITA for wanting quiet after work?" />
+
+        <label class="field-label" for="rawText">Reddit text</label>
+        <textarea id="rawText" class="text-area" placeholder="Paste a Reddit post or comments here..."></textarea>
+
+        <div class="meta-row">
+          <span id="rawCount" class="meta-pill">0 chars</span>
+          <span id="readEstimate" class="meta-pill">~0 min listen</span>
+        </div>
+      </section>
+
+      <section class="panel section-card options-card">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">2. Clean and tune</p>
+            <h2>Reader setup</h2>
+          </div>
+          <button id="cleanBtn" class="button primary">Clean text</button>
+        </div>
+
+        <div class="toggle-grid">
+          <label class="toggle-card">
+            <input type="checkbox" id="stripUsernames" checked />
+            <span>
+              <strong>Remove usernames</strong>
+              <small>Hide u/ names and user labels</small>
+            </span>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="stripSubreddits" checked />
+            <span>
+              <strong>Remove subreddit tags</strong>
+              <small>Hide r/ references</small>
+            </span>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="stripUiLabels" checked />
+            <span>
+              <strong>Remove UI clutter</strong>
+              <small>Share, Reply, Award, More…</small>
+            </span>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="stripLinks" checked />
+            <span>
+              <strong>Remove links</strong>
+              <small>Drop raw URLs from speech</small>
+            </span>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="stripMetadata" checked />
+            <span>
+              <strong>Remove metadata</strong>
+              <small>Score, timestamps, edited labels</small>
+            </span>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="softenMarkdown" checked />
+            <span>
+              <strong>Simplify markdown</strong>
+              <small>Make bullets and symbols sound cleaner</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="control-stack">
+          <div class="control-block">
+            <label class="field-label" for="voiceSelect">Voice</label>
+            <select id="voiceSelect" class="text-input"></select>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-header">
+              <label class="field-label" for="rateRange">Speed</label>
+              <span id="rateValue" class="slider-value">1.00×</span>
+            </div>
+            <input id="rateRange" type="range" min="0.7" max="1.5" step="0.05" value="1" />
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-header">
+              <label class="field-label" for="pitchRange">Pitch</label>
+              <span id="pitchValue" class="slider-value">1.00</span>
+            </div>
+            <input id="pitchRange" type="range" min="0.7" max="1.3" step="0.05" value="1" />
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel section-card preview-card">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">3. Review output</p>
+          <h2>Cleaned preview</h2>
+        </div>
+        <div class="inline-actions">
+          <button id="copyCleanBtn" class="button tertiary">Copy cleaned</button>
+          <button id="clearCleanBtn" class="button tertiary danger">Reset output</button>
+        </div>
+      </div>
+      <textarea id="cleanText" class="text-area clean-area" placeholder="Your cleaned text will appear here."></textarea>
+      <div class="meta-row">
+        <span id="cleanCount" class="meta-pill">0 chars</span>
+        <span id="chunkCount" class="meta-pill">0 chunks</span>
+      </div>
+    </section>
+
+    <section class="panel section-card playback-card">
+      <div class="section-header playback-header">
+        <div>
+          <p class="section-kicker">4. Listen</p>
+          <h2>Playback controls</h2>
+        </div>
+        <div class="status-cluster">
+          <span id="statusBadge" class="status-badge idle">Ready</span>
+          <span id="progressText" class="meta-pill">Chunk 0 / 0</span>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <button id="playBtn" class="button primary large">Play</button>
+        <button id="pauseBtn" class="button secondary large" disabled>Pause</button>
+        <button id="resumeBtn" class="button secondary large" disabled>Resume</button>
+        <button id="stopBtn" class="button tertiary large" disabled>Stop</button>
+      </div>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <p class="helper-text">
+        Tip: for the best Hebrew voice, try this on the device and browser where you already like the built-in read-aloud voice.
+      </p>
+    </section>
+  </main>
+
+  <template id="voiceOptionTemplate">
+    <option></option>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
